@@ -159,7 +159,8 @@ function musicRunsOut(dur) {
       if (!fs.existsSync(track)) continue;
       const len = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', track], { encoding: 'utf8' }).stdout);
       if (!Number.isFinite(len)) continue;
-      const enter = Number(m[0].match(/enterAt=\{\s*([\d.]+)\s*\}/)?.[1] ?? 0) / 30;
+      // enterAt is a frame of the film: its own fps (src/films.ts), not always 30
+      const enter = Number(m[0].match(/enterAt=\{\s*([\d.]+)\s*\}/)?.[1] ?? 0) / (filmEntry().fps || 30);
       const until = enter + len - Number(start);
       if (until < dur - 0.4) out.push(`music: ${file} runs out at ${Math.max(0, until).toFixed(1)} s of the ${dur.toFixed(1)} s film (the track is ${len.toFixed(0)} s long and starts at ${start} s): start it earlier (sfx.mjs fit finds the start)`);
     }
