@@ -358,7 +358,7 @@ ${list.length} tracks${mood.length ? `, ordered by fit to "${flag('mood')}"` : '
     if (!cands.length) console.log('  none: the track is shorter than the film from any beat');
     const off = (hit + enter) % beatF;
     console.log(`Beat grid in the film: beats(${bpm.toFixed(2)}, ${off.toFixed(1)}) (frame ${hit + enter} is a beat). For the main hit prefer a start that lands it on the first beat of a bar; if your ear disagrees with the bar shown, move startFrom by one beat (${(60 / bpm).toFixed(3)} s).`);
-    const cuts = (flag('cuts', '') || '').split(',').map(Number).filter((v) => Number.isFinite(v) && String(v) !== '');
+    const cuts = (flag('cuts', '') || '').split(',').filter((v) => v.trim() !== '').map(Number).filter((v) => Number.isFinite(v));
     if (cuts.length) {
       const rows = cuts.map((c) => { const k = Math.round((c - off) / (beatF / 2)); const g = off + k * (beatF / 2); return { c, d: Math.round(g) - c, half: k % 2 !== 0 }; });
       const onGrid = rows.filter((v) => Math.abs(v.d) <= 1).length;
